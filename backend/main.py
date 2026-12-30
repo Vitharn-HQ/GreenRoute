@@ -9,10 +9,17 @@ import networkx as nx
 
 app = FastAPI(title="GreenRoute API", version="1.0.0")
 
+@app.middleware("http")
+async def mark_demo(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Vitharn-Demo"] = "synthetic"
+    return response
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4173", "http://localhost:4173"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -157,7 +164,7 @@ class OptimizeRequest(BaseModel):
 
 @app.get("/")
 async def root():
-    return {"message": "GreenRoute API - Carbon-Efficient Delivery Route Optimizer"}
+    return {"message": "GreenRoute API - Carbon-Efficient Delivery Route Optimizer (synthetic demo)"}
 
 @app.get("/routes")
 async def get_routes():
@@ -231,4 +238,4 @@ async def get_network_status():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8012)
+    uvicorn.run(app, host="127.0.0.1", port=8012)

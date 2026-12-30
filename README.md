@@ -1,3 +1,5 @@
+> **Labs audit status: demonstration only.** Sample route optimization only; no live traffic, GPS or verified emissions savings. Backend-dependent prototype: frontend requests local FastAPI endpoints; no external system integrations. See [audit and run instructions](docs/LABS_AUDIT.md) for tested capabilities and limitations. Historical feature descriptions below are design ambitions, not validated product claims.
+
 # 🚚 GreenRoute
 
 ![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)

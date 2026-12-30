@@ -1,3 +1,5 @@
+> **Audit note:** This is a concept/prototype description; the current implementation uses synthetic/local demonstration data. Sample route optimization only; no live traffic, GPS or verified emissions savings. See [LABS_AUDIT.md](LABS_AUDIT.md) for verified scope.
+
 # GreenRoute - Technical Abstract
 
 ## Problem Statement

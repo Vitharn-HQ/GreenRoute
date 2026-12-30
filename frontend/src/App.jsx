@@ -4,9 +4,10 @@ import { Truck, Leaf, MapPin, Clock, TrendingDown, Route, Zap, AlertCircle } fro
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, BarChart, Bar } from 'recharts'
 import axios from 'axios'
 
-const API_URL = 'http://localhost:8012'
+const API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8012').replace(/\/$/, '')
 
 function App() {
+  const [apiError, setApiError] = useState(false)
   const [routes, setRoutes] = useState([])
   const [carbonData, setCarbonData] = useState(null)
   const [optimizing, setOptimizing] = useState(false)
@@ -21,6 +22,7 @@ function App() {
       const response = await axios.get(`${API_URL}/routes`)
       setRoutes(response.data)
     } catch (error) {
+      setApiError(true)
       console.error('Failed to fetch routes:', error)
     }
   }
@@ -30,6 +32,7 @@ function App() {
       const response = await axios.get(`${API_URL}/carbon`)
       setCarbonData(response.data)
     } catch (error) {
+      setApiError(true)
       console.error('Failed to fetch carbon data:', error)
     }
   }
@@ -41,6 +44,7 @@ function App() {
       fetchRoutes()
       fetchCarbonData()
     } catch (error) {
+      setApiError(true)
       console.error('Optimization failed:', error)
     } finally {
       setOptimizing(false)
@@ -58,6 +62,8 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0a0a0f] via-[#0d1117] to-[#0a0a0f]">
+      <div className="demo-notice" role="status" aria-live="polite"><strong>Local demo · synthetic data.</strong> Sample route optimization only; no live traffic, GPS or verified emissions savings.</div>
+      {apiError && <div className="demo-notice" role="alert">Local API unavailable or request failed. Start the documented backend and retry. <button type="button" onClick={() => window.location.reload()}>Retry</button></div>}
       {/* Header */}
       <motion.header
         initial={{ y: -100, opacity: 0 }}
